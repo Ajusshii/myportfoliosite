@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julius Sagaoinit — MY PORTFOLIO</title>
+  <meta name="description" content="High-converting AI UGC & short-form video ads for E-Commerce & SaaS. Combining realistic AI actors, generative B-roll, and native pacing for Meta, TikTok, and YouTube Shorts." />
+  
+  <!-- Google Fonts: Inter & JetBrains Mono for technical/metric accents -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            surface: '#111114',
+            surfaceHighlight: '#18181D',
+            borderSubtle: '#27272A',
+            accentLime: '#D4FF33',
+            accentEmerald: '#10B981',
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle grid background & utility animations */
+    
+    @view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 1000ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+    
+    body {
+      background-color: #09090B;
+      color: #FAFAFA;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-grid-pattern {
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Animated Equalizer Bars for Video Preview Simulation */
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+    .eq-bar {
+      animation: eqBar 0.7s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.45s; }
+    .paused .eq-bar {
+      animation-play-state: paused;
+      height: 4px;
+    }
+
+    /* Subtle Ken Burns motion for preview simulation when playing */
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.06) translate(-1%, -1%); }
+      100% { transform: scale(1) translate(0, 0); }
+    }
+    .animate-ken-burns {
+      animation: kenBurns 9s ease-in-out infinite;
+    }
+    .paused .animate-ken-burns {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans selection:bg-accentLime selection:text-zinc-950 overflow-x-hidden">
+
+  <!-- ==================== TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-obsidian/85 border-b border-zinc-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand / Creator Identity -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-lg bg-accentLime text-zinc-950 font-extrabold flex items-center justify-center text-sm tracking-tighter shadow-sm group-hover:scale-105 transition-transform">
+          JS
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-sm sm:text-base tracking-tight text-white leading-none">Julius Sagaoinit</span>
+          <span class="text-[11px] font-mono text-zinc-400 tracking-wide mt-0.5">AI UGC & PAID SOCIAL</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
+        <a href="#samples" class="hover:text-white transition-colors">Ad Samples</a>
+        <a href="#edge" class="hover:text-white transition-colors">The Edge</a>
+        <a href="#process" class="hover:text-white transition-colors">48h Process</a>
+        <a href="about.html" class="hover:text-white transition-colors">About Me</a>
+      </nav>
+
+      <!-- Header CTA -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-white text-zinc-950 hover:bg-accentLime font-semibold text-xs sm:text-sm transition-colors shadow-sm">
+          Get 3 Custom Hooks
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HERO SECTION (ABOVE THE FOLD) ==================== -->
+  <section class="relative bg-grid-pattern border-b border-zinc-800/80 pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
+    <!-- Subtle Ambient Glow -->
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[280px] bg-accentLime/10 blur-[120px] rounded-full"></div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <!-- Availability / Positioning Pill -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs font-medium text-zinc-300 mb-6 shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-accentLime animate-pulse"></span>
+        <span>Booking Q1/Q2 Creative Sprints · Meta, TikTok & Shorts</span>
+      </div>
+
+      <!-- Outcome-Focused Headline (3-Second Clarity) -->
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08] max-w-4xl mx-auto">
+        High-Converting <span class="text-accentLime">AI UGC</span> & Short-Form Video Ads for E-Commerce & SaaS
+      </h1>
+
+      <!-- Competitive Edge Sub-Headline -->
+      <p class="mt-5 sm:mt-6 text-base sm:text-xl text-zinc-300 max-w-2xl mx-auto leading-relaxed font-normal">
+        Stop waiting 3 weeks for creator shipments. I combine <strong class="text-white font-semibold">hyper-realistic AI actors</strong>, <strong class="text-white font-semibold">generative B-roll</strong>, and <strong class="text-white font-semibold">native retention editing</strong> engineered to lower CPA on Meta, TikTok, and YouTube Shorts.
+      </p>
+
+      <!-- Primary & Secondary CTAs -->
+      <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+        <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-accentLime hover:bg-[#c5f222] text-zinc-950 font-bold text-base transition-all shadow-lg shadow-accentLime/10 hover:scale-[1.01]">
+          <span>Get 3 Custom Ad Hooks</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+
+        <a href="#samples" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-white font-semibold text-base transition-all">
+          <svg class="w-4 h-4 text-accentLime" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <span>Watch Ad Samples</span>
+        </a>
+      </div>
+
+      <!-- Quick Proof / Speed & Performance Badges -->
+      <div class="mt-10 sm:mt-12 pt-8 border-t border-zinc-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto text-left sm:text-center">
+        <div class="bg-zinc-900/50 sm:bg-transparent p-3 sm:p-0 rounded-xl border border-zinc-800/60 sm:border-0">
+          <div class="font-mono text-lg sm:text-xl font-bold text-white">48 Hours</div>
+          <div class="text-xs text-zinc-400 mt-0.5">Script-to-ad turnaround</div>
+        </div>
+        <div class="bg-zinc-900/50 sm:bg-transparent p-3 sm:p-0 rounded-xl border border-zinc-800/60 sm:border-0">
+          <div class="font-mono text-lg sm:text-xl font-bold text-accentLime">3x Hooks</div>
+          <div class="text-xs text-zinc-400 mt-0.5">Per concept for A/B testing</div>
+        </div>
+        <div class="bg-zinc-900/50 sm:bg-transparent p-3 sm:p-0 rounded-xl border border-zinc-800/60 sm:border-0">
+          <div class="font-mono text-lg sm:text-xl font-bold text-white">$0 Shipping</div>
+          <div class="text-xs text-zinc-400 mt-0.5">No physical product delays</div>
+        </div>
+        <div class="bg-zinc-900/50 sm:bg-transparent p-3 sm:p-0 rounded-xl border border-zinc-800/60 sm:border-0">
+          <div class="font-mono text-lg sm:text-xl font-bold text-white">9:16 Native</div>
+          <div class="text-xs text-zinc-400 mt-0.5">Safe-zone & caption ready</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. SELECTED AD SAMPLES (9:16 VERTICAL SHOWCASE) ==================== -->
+  <section id="samples" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-accentLime font-semibold">Instant Stream · No Downloads</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mt-2">Selected Paid Social Ad Samples</h2>
+        <p class="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl">
+          Click any vertical creative below to preview pacing, hook structure, and native caption styling. Built to stop the scroll in the first 1.8 seconds.
+        </p>
+      </div>
+
+      <!-- Niche Filter Pills -->
+      <div class="flex flex-wrap gap-2" id="filter-buttons">
+        <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-zinc-950 transition-colors">
+          All Ads (4)
+        </button>
+        <button data-filter="ecom" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800 transition-colors">
+          E-Commerce / DTC
+        </button>
+        <button data-filter="saas" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800 transition-colors">
+          SaaS & AI Apps
+        </button>
+      </div>
+    </div>
+
+    <!-- 4-Card Responsive Grid of Vertical (9:16) Video Players -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="ad-grid">
+
+      <!-- SAMPLE 1: E-COMMERCE SKINCARE -->
+      <article data-category="ecom" class="ad-card group bg-surface border border-zinc-800/90 rounded-2xl p-3 flex flex-col justify-between hover:border-zinc-700 transition-all">
+        <div>
+          <!-- 9:16 Vertical Video Container -->
+          <div class="video-player-box paused relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer select-none" onclick="toggleAdPreview(this)">
+            
+            <!-- Real Video Player -->
+            <video 
+              class="w-full h-full object-cover" 
+              src="YOUR_HOSTED_URL/maleskincare.mp4"
+              poster="ads/malemodel.png"
+              loop 
+              playsinline
+              preload="metadata"
+            ></video>
+
+            <!-- Subtle gradient overlay so badges remain readable -->
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45 transition-opacity duration-300 group-[:not(.paused)]:opacity-30"></div>
+
+            <!-- Top Overlay: Platform & Hook Type -->
+            <div class="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono font-semibold text-white">
+                TIKTOK / REELS
+              </span>
+              <span class="px-2 py-1 rounded-md bg-accentLime text-zinc-950 text-[10px] font-mono font-bold">
+                0:24 · HOOK A
+              </span>
+            </div>
+
+            <!-- Center Play/Resume Icon (hidden while playing) -->
+            <div class="pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-200 group-[:not(.paused)]:opacity-0 group-[:not(.paused)]:pointer-events-none">
+              <div class="play-badge w-12 h-12 rounded-full bg-white/95 text-zinc-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                <svg class="play-icon w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+
+            <!-- Bottom Status Bar -->
+            <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-zinc-200 bg-black/60 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
+              <span class="status-label">TAP TO PLAY AD</span>
+              <div class="flex items-end gap-0.5 h-3.5">
+                <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ad Metadata & Conversion Angle -->
+          <div class="mt-3.5 px-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono text-accentLime uppercase font-semibold">Men's Grooming / DTC</span>
+              <span class="text-[11px] font-mono text-zinc-400">3.4% Thumbstop</span>
+            </div>
+            <h3 class="font-bold text-base text-white mt-1">Men Skincare Routine</h3>
+            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
+              <strong class="text-zinc-200">Hook:</strong> Direct-to-camera bathroom mirror testimonial + product texture B-roll.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-zinc-800/80 px-1 flex items-center justify-between text-[11px] font-mono text-zinc-400">
+          <span>AI Actor + Product B-Roll</span>
+          <span class="text-emerald-400 font-semibold">Meta / TikTok</span>
+        </div>
+      </article>
+
+      <!-- SAMPLE 2: B2B / PRODUCTIVITY SAAS -->
+      <article data-category="saas" class="ad-card group bg-surface border border-zinc-800/90 rounded-2xl p-3 flex flex-col justify-between hover:border-zinc-700 transition-all">
+        <div>
+          <div class="video-player-box paused relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer select-none" onclick="toggleAdPreview(this)">
+            <!-- Real Video Player -->
+            <video 
+              class="w-full h-full object-cover" 
+              src="YOUR_HOSTED_URL/saas.mp4" 
+              poster="ads/saaspic.jpg"
+              loop 
+              playsinline
+              preload="metadata"
+            ></video>
+
+            <!-- Subtle gradient overlay so badges remain readable -->
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45 transition-opacity duration-300 group-[:not(.paused)]:opacity-30"></div>
+
+            <div class="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono font-semibold text-white">
+                YT SHORTS / META
+              </span>
+              <span class="px-2 py-1 rounded-md bg-accentLime text-zinc-950 text-[10px] font-mono font-bold">
+                0:31 · DEMO
+              </span>
+            </div>
+
+            <!-- Center Play/Resume Icon (hidden while playing) -->
+            <div class="pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-200 group-[:not(.paused)]:opacity-0 group-[:not(.paused)]:pointer-events-none">
+              <div class="play-badge w-12 h-12 rounded-full bg-white/95 text-zinc-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                <svg class="play-icon w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+
+            <div class="pointer-events-none absolute bottom-3 left-3 right-3 space-y-2">
+              <div class="inline-block bg-black/80 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
+                <p class="caption-text text-xs font-extrabold text-white leading-snug tracking-tight" data-lines='["\"Stop manually cleaning CRM spreadsheets on Fridays.\"","\"Watch this AI agent enrich 500 leads in 12 seconds.\"","\"Start your free workspace—no card needed.\""]'>
+                  "Stop manually cleaning CRM spreadsheets on Fridays."
+                </p>
+              </div>
+              <div class="flex items-center justify-between text-[10px] font-mono text-zinc-300">
+                <span class="status-label">TAP TO PREVIEW PACING</span>
+                <div class="flex items-end gap-0.5 h-4">
+                  <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                  <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                  <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                  <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3.5 px-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono text-accentLime uppercase font-semibold">AI Productivity SaaS</span>
+              <span class="text-[11px] font-mono text-zinc-400">-41% Trial CPA</span>
+            </div>
+            <h3 class="font-bold text-base text-white mt-1">Software as a Service Advertising</h3>
+            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
+              <strong class="text-zinc-200">Hook:</strong> Green-screen founder avatar reacting to painful workflow + UI zoom cuts.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-zinc-800/80 px-1 flex items-center justify-between text-[11px] font-mono text-zinc-400">
+          <span>HeyGen + Screen Motion</span>
+          <span class="text-emerald-400 font-semibold">B2B SaaS</span>
+        </div>
+      </article>
+
+      <!-- SAMPLE 3: FUNCTIONAL BEVERAGE / CPG -->
+      <article data-category="ecom" class="ad-card group bg-surface border border-zinc-800/90 rounded-2xl p-3 flex flex-col justify-between hover:border-zinc-700 transition-all">
+        <div>
+          <div class="video-player-box paused relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer select-none" onclick="toggleAdPreview(this)">
+            
+            <video 
+              class="w-full h-full object-cover" 
+              src="YOUR_HOSTED_URL/food.mp4" 
+              poster="ads/foodpic.jpg"
+              loop 
+              playsinline
+              preload="metadata"
+            ></video>
+            
+            
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45 transition-opacity duration-300 group-[:not(.paused)]:opacity-30"></div>
+
+
+            <div class="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono font-semibold text-white">
+                TIKTOK SHOP
+              </span>
+              <span class="px-2 py-1 rounded-md bg-accentLime text-zinc-950 text-[10px] font-mono font-bold">
+                0:19 · FAST CUT
+              </span>
+            </div>
+
+            <!-- Center Play/Resume Icon (hidden while playing) -->
+            <div class="pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-200 group-[:not(.paused)]:opacity-0 group-[:not(.paused)]:pointer-events-none">
+              <div class="play-badge w-12 h-12 rounded-full bg-white/95 text-zinc-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                <svg class="play-icon w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+
+            <div class="pointer-events-none absolute bottom-3 left-3 right-3 space-y-2">
+              <div class="inline-block bg-black/80 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
+                <p class="caption-text text-xs font-extrabold text-white leading-snug tracking-tight" data-lines='["\"3 Reasons your afternoon iced coffee causes brain fog:\"","\"200mg L-Theanine + zero crash energy in 10 mins.\"","\"Grab the 12-pack starter box with free shaker.\""]'>
+                  "3 Reasons your afternoon iced coffee causes brain fog:"
+                </p>
+              </div>
+              <div class="flex items-center justify-between text-[10px] font-mono text-zinc-300">
+                <span class="status-label">TAP TO PREVIEW PACING</span>
+                <div class="flex items-end gap-0.5 h-4">
+                  <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                  <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                  <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                  <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3.5 px-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono text-accentLime uppercase font-semibold">CPG / Nootropics</span>
+              <span class="text-[11px] font-mono text-zinc-400">2.9x Cold ROAS</span>
+            </div>
+            <h3 class="font-bold text-base text-white mt-1">Food & Beverage / Local Brand</h3>
+            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
+              <strong class="text-zinc-200">Hook:</strong> 1.5s pattern-interrupt pour + podcast-style split-screen debate format.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-zinc-800/80 px-1 flex items-center justify-between text-[11px] font-mono text-zinc-400">
+          <span>ElevenLabs + Kling Gen</span>
+          <span class="text-emerald-400 font-semibold">TikTok Shop</span>
+        </div>
+      </article>
+
+      <!-- SAMPLE 4: CONSUMER AI / MOBILE APP -->
+      <article data-category="saas" class="ad-card group bg-surface border border-zinc-800/90 rounded-2xl p-3 flex flex-col justify-between hover:border-zinc-700 transition-all">
+        <div>
+          <div class="video-player-box paused relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer select-none" onclick="toggleAdPreview(this)">
+            
+            <video 
+              class="w-full h-full object-cover" 
+              src="YOUR_HOSTED_URL/gadget.mp4" 
+              poster="ads/gadgetpic.jpg"
+              loop 
+              playsinline
+              preload="metadata"
+            ></video>
+            
+            
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45 transition-opacity duration-300 group-[:not(.paused)]:opacity-30"></div>
+
+            <div class="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono font-semibold text-white">
+                IG REELS / TIKTOK
+              </span>
+              <span class="px-2 py-1 rounded-md bg-accentLime text-zinc-950 text-[10px] font-mono font-bold">
+                0:22 · POV HOOK
+              </span>
+            </div>
+
+            <!-- Center Play/Resume Icon (hidden while playing) -->
+            <div class="pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-200 group-[:not(.paused)]:opacity-0 group-[:not(.paused)]:pointer-events-none">
+              <div class="play-badge w-12 h-12 rounded-full bg-white/95 text-zinc-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                <svg class="play-icon w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+
+            <div class="pointer-events-none absolute bottom-3 left-3 right-3 space-y-2">
+              <div class="inline-block bg-black/80 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
+                <p class="caption-text text-xs font-extrabold text-white leading-snug tracking-tight" data-lines='["\"POV: You speak 0 Spanish and land in Madrid.\"","\"Real-time voice translation in under 0.4 seconds.\"","\"Download free on iOS before your next flight.\""]'>
+                  "POV: You speak 0 Spanish and land in Madrid."
+                </p>
+              </div>
+              <div class="flex items-center justify-between text-[10px] font-mono text-zinc-300">
+                <span class="status-label">TAP TO PREVIEW PACING</span>
+                <div class="flex items-end gap-0.5 h-4">
+                  <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                  <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                  <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                  <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3.5 px-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono text-accentLime uppercase font-semibold">Consumer AI App</span>
+              <span class="text-[11px] font-mono text-zinc-400">$1.18 CPI</span>
+            </div>
+            <h3 class="font-bold text-base text-white mt-1">E-Commerce (Tech / Gadget)</h3>
+            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
+              <strong class="text-zinc-200">Hook:</strong> Street-interview AI persona + live mobile screen capture with SFX risers.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-zinc-800/80 px-1 flex items-center justify-between text-[11px] font-mono text-zinc-400">
+          <span>Arcads + CapCut Pro</span>
+          <span class="text-emerald-400 font-semibold">App Install</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ==================== 3. THE EDGE: WHY AI UGC + NATIVE EDITING ==================== -->
+  <section id="edge" class="py-16 sm:py-20 bg-surface border-y border-zinc-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <span class="font-mono text-xs uppercase tracking-widest text-accentLime font-semibold">Why Growth Teams Switch</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mt-2">
+          Not Generic AI Slop. Direct-Response Creative Engineered to Convert.
+        </h2>
+        <p class="text-zinc-400 text-sm sm:text-base mt-3">
+          Raw AI avatars scream "ad" and get swiped in 0.5 seconds. Traditional UGC agencies take 4 weeks and $4,000. My hybrid pipeline fixes both.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Pillar 1 -->
+        <div class="p-6 rounded-2xl bg-obsidian border border-zinc-800/90">
+          <div class="w-10 h-10 rounded-xl bg-accentLime/10 border border-accentLime/30 text-accentLime flex items-center justify-center font-mono font-bold text-sm mb-5">
+            01
+          </div>
+          <h3 class="text-lg font-bold text-white">Photorealistic AI Casting</h3>
+          <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+            Matched to your exact buyer persona—age, tone, setting, and energy—with custom vocal inflection so delivery sounds like a real customer recommendation, not a robot.
+          </p>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="p-6 rounded-2xl bg-obsidian border border-zinc-800/90">
+          <div class="w-10 h-10 rounded-xl bg-accentLime/10 border border-accentLime/30 text-accentLime flex items-center justify-center font-mono font-bold text-sm mb-5">
+            02
+          </div>
+          <h3 class="text-lg font-bold text-white">Generative Product B-Roll</h3>
+          <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+            Custom visual metaphors, lifestyle reactions, and product-in-use shots generated on demand—giving your ads high-budget visual variety without studio shoots.
+          </p>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="p-6 rounded-2xl bg-obsidian border border-zinc-800/90">
+          <div class="w-10 h-10 rounded-xl bg-accentLime/10 border border-accentLime/30 text-accentLime flex items-center justify-center font-mono font-bold text-sm mb-5">
+            03
+          </div>
+          <h3 class="text-lg font-bold text-white">Human Retention Pacing</h3>
+          <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+            Every frame is hand-cut with 1.5–2.2s visual resets, native TikTok/Reels typography, sound design risers, and 3 distinct opening hooks ready for immediate ad-account testing.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 48-HOUR PROCESS & DELIVERABLES ==================== -->
+  <section id="process" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="font-mono text-xs uppercase tracking-widest text-accentLime font-semibold">Zero Bottlenecks</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mt-2">From Landing Page to Live Ads in 48 Hours</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="relative p-6 rounded-2xl bg-surface border border-zinc-800">
+        <span class="font-mono text-xs text-zinc-500 font-semibold">STEP 01 · DAY 1</span>
+        <h3 class="text-lg font-bold text-white mt-2">Ad Library & Hook Research</h3>
+        <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+          Send your product URL or SaaS demo. I audit your Meta Ad Library competitors, mine 5-star customer reviews for pain points, and write 3 high-contrast hook scripts.
+        </p>
+      </div>
+
+      <div class="relative p-6 rounded-2xl bg-surface border border-zinc-800">
+        <span class="font-mono text-xs text-zinc-500 font-semibold">STEP 02 · DAY 1–2</span>
+        <h3 class="text-lg font-bold text-white mt-2">AI Production & Native Edit</h3>
+        <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+          I generate the AI creator takes, pair them with custom generative B-roll or UI screen recordings, and edit with native captions, SFX, and safe-zone framing.
+        </p>
+      </div>
+
+      <div class="relative p-6 rounded-2xl bg-surface border border-zinc-800">
+        <span class="font-mono text-xs text-accentLime font-semibold">STEP 03 · HOUR 48</span>
+        <h3 class="text-lg font-bold text-white mt-2">Modular Testing Pack Delivery</h3>
+        <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+          You receive clean 9:16 exports (with & without burned captions) plus 3 swappable opening hooks so your media buyer can immediately scale winners.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. LEAD CAPTURE / GET 3 CUSTOM AD HOOKS ==================== -->
+  <section id="contact" class="pb-20 sm:pb-28 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto rounded-3xl bg-gradient-to-b from-surfaceHighlight to-surface border border-zinc-800 p-6 sm:p-12 shadow-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10 items-start">
+        
+        <!-- Left Pitch Column -->
+        <div class="lg:col-span-2 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-accentLime/15 text-accentLime font-mono text-xs font-semibold">
+            FREE CREATIVE AUDIT
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+            Get 3 Custom Ad Hooks for Your Brand
+          </h2>
+          <p class="text-sm text-zinc-300 leading-relaxed">
+            Drop your website or app link. Within 24 hours, I’ll send you <strong class="text-white">3 tailored short-form ad hook scripts</strong> and visual angles built specifically for your product—zero obligation.
+          </p>
+
+          <!-- Direct Email Copy Fallback -->
+          <div class="pt-4 border-t border-zinc-800 space-y-3">
+            <div class="text-xs font-mono text-zinc-400 uppercase">Prefer direct email?</div>
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-obsidian border border-zinc-800">
+              <span id="creator-email" class="text-xs sm:text-sm font-mono text-zinc-200 truncate">jessagaoinit@gmail.com</span>
+              <button type="button" onclick="copyCreatorEmail()" class="shrink-0 px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white transition-colors">
+                <span id="copy-btn-text">Copy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Form Column -->
+        <form id="hook-request-form" onsubmit="handleHookSubmit(event)" class="lg:col-span-3 space-y-4 bg-obsidian/90 p-5 sm:p-6 rounded-2xl border border-zinc-800/90">
+          <div>
+            <label for="brand-url" class="block text-xs font-semibold text-zinc-300 mb-1.5">Brand / Product Website URL *</label>
+            <input 
+              type="text" 
+              id="brand-url" 
+              required 
+              placeholder="e.g., yourbrand.com" 
+              class="w-full px-3.5 py-3 rounded-xl bg-surface border border-zinc-700/80 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-accentLime transition-colors"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="work-email" class="block text-xs font-semibold text-zinc-300 mb-1.5">Work Email *</label>
+              <input 
+                type="email" 
+                id="work-email" 
+                required 
+                placeholder="founder@yourbrand.com" 
+                class="w-full px-3.5 py-3 rounded-xl bg-surface border border-zinc-700/80 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-accentLime transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="vertical" class="block text-xs font-semibold text-zinc-300 mb-1.5">Primary Channel</label>
+              <select 
+                id="vertical" 
+                class="w-full px-3.5 py-3 rounded-xl bg-surface border border-zinc-700/80 text-sm text-white focus:outline-none focus:border-accentLime transition-colors"
+              >
+                <option value="Meta Ads (FB/IG Reels)">Meta Ads (FB / IG Reels)</option>
+                <option value="TikTok Paid / TikTok Shop">TikTok Paid / TikTok Shop</option>
+                <option value="YouTube Shorts">YouTube Shorts</option>
+                <option value="All Short-Form Platforms">All Short-Form Platforms</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="goal" class="block text-xs font-semibold text-zinc-300 mb-1.5">Current Creative Bottleneck (Optional)</label>
+            <input 
+              type="text" 
+              id="goal" 
+              placeholder="e.g., Need 5 fresh winning hooks this week to beat creative fatigue" 
+              class="w-full px-3.5 py-3 rounded-xl bg-surface border border-zinc-700/80 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-accentLime transition-colors"
+            />
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-accentLime hover:bg-[#c5f222] text-zinc-950 font-bold text-sm sm:text-base transition-all shadow-lg shadow-accentLime/10 cursor-pointer">
+            Send Me 3 Custom Ad Hooks →
+          </button>
+
+          <!-- Instant Inline Confirmation Message -->
+          <div id="form-feedback" class="hidden p-3.5 rounded-xl bg-emerald-950/80 border border-emerald-700/60 text-xs text-emerald-200 leading-relaxed">
+            <strong>Hooks Request Ready!</strong> Your brief has been prepared. Opening your email client—or if you're on webmail, your brief is copied and ready to send to <span class="underline">jessagaoinit@gmail.com</span>.
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-zinc-800/80 py-8 px-4 sm:px-6 text-center sm:text-left">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <div>© 2026 Julius Sagaoinit Studio · AI UGC & Short-Form Performance Creative</div>
+      <div class="flex items-center gap-5">
+        <a href="#samples" class="hover:text-zinc-300 transition-colors">Samples</a>
+        <a href="#edge" class="hover:text-zinc-300 transition-colors">Methodology</a>
+        <a href="#contact" class="hover:text-zinc-300 transition-colors">Get 3 Hooks</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== INTERACTIVE SCRIPT (VANILLA JS, ZERO DEPENDENCIES) ==================== -->
+  <script>
+    // Track caption cycling intervals for simulated video cards
+    const activeIntervals = new WeakMap();
+
+    /**
+     * Toggles play/pause state on a 9:16 vertical ad sample card.
+     * Hides the center play/resume badge while playing and never shows a pause icon.
+     */
+    function toggleAdPreview(cardEl) {
+      const isPaused = cardEl.classList.contains('paused');
+      const videoEl = cardEl.querySelector('video');
+      const playBadge = cardEl.querySelector('.play-badge');
+      const statusLabel = cardEl.querySelector('.status-label');
+      const captionEl = cardEl.querySelector('.caption-text');
+
+      // Pause any other currently playing sample cards first
+      document.querySelectorAll('.video-player-box:not(.paused)').forEach((otherCard) => {
+        if (otherCard !== cardEl) {
+          stopCardPlayback(otherCard);
+        }
+      });
+
+      if (isPaused) {
+        // Start playback
+        cardEl.classList.remove('paused');
+        if (playBadge) playBadge.classList.add('opacity-0');
+        if (statusLabel) statusLabel.textContent = 'PLAYING HOOK PREVIEW';
+
+        if (videoEl) {
+          videoEl.play().catch(() => {});
+        }
+
+        // Cycle dynamic native captions to demonstrate pacing
+        if (captionEl && captionEl.dataset.lines) {
+          try {
+            const lines = JSON.parse(captionEl.dataset.lines);
+            let idx = 0;
+            const intervalId = setInterval(() => {
+              idx = (idx + 1) % lines.length;
+              captionEl.textContent = lines[idx];
+            }, 2200);
+            activeIntervals.set(cardEl, intervalId);
+          } catch (e) {
+            // Fallback silently if JSON attribute is edited
+          }
+        }
+      } else {
+        stopCardPlayback(cardEl);
+      }
+    }
+
+    function stopCardPlayback(cardEl) {
+      cardEl.classList.add('paused');
+      const videoEl = cardEl.querySelector('video');
+      const playBadge = cardEl.querySelector('.play-badge');
+      const statusLabel = cardEl.querySelector('.status-label');
+
+      if (playBadge) playBadge.classList.remove('opacity-0');
+      if (statusLabel) statusLabel.textContent = 'TAP TO PREVIEW PACING';
+      if (videoEl) videoEl.pause();
+
+      if (activeIntervals.has(cardEl)) {
+        clearInterval(activeIntervals.get(cardEl));
+        activeIntervals.delete(cardEl);
+      }
+    }
+
+    // Niche Filter Buttons (All / E-Commerce / SaaS)
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+
+        // Update active button styles
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.classList.remove('bg-white', 'text-zinc-950');
+          b.classList.add('bg-zinc-900', 'text-zinc-300', 'border', 'border-zinc-800');
+        });
+        btn.classList.remove('bg-zinc-900', 'text-zinc-300', 'border', 'border-zinc-800');
+        btn.classList.add('bg-white', 'text-zinc-950');
+
+        // Filter cards
+        document.querySelectorAll('.ad-card').forEach((card) => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            const box = card.querySelector('.video-player-box');
+            if (box) stopCardPlayback(box);
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Copy email helper using iframe-safe execCommand fallback
+    function copyCreatorEmail() {
+      const emailText = document.getElementById('creator-email').textContent.trim();
+      const btnText = document.getElementById('copy-btn-text');
+      const tempInput = document.createElement('input');
+      tempInput.value = emailText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        btnText.textContent = 'Copied!';
+        setTimeout(() => { btnText.textContent = 'Copy'; }, 2000);
+      } catch (err) {
+        btnText.textContent = 'Copied';
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Lead form handler: triggers pre-filled mailto & displays inline confirmation
+    function handleHookSubmit(event) {
+      event.preventDefault();
+      const brandUrl = document.getElementById('brand-url').value.trim();
+      const workEmail = document.getElementById('work-email').value.trim();
+      const vertical = document.getElementById('vertical').value;
+      const goal = document.getElementById('goal').value.trim() || 'Looking for high-converting AI UGC hooks';
+
+      const feedback = document.getElementById('form-feedback');
+      feedback.classList.remove('hidden');
+
+      const subject = encodeURIComponent(`3 Custom Ad Hooks Request — ${brandUrl}`);
+      const body = encodeURIComponent(
+        `Hi Julius,\n\nI'd love to get 3 custom AI UGC ad hook concepts for our brand:\n\n` +
+        `• Website/Product: ${brandUrl}\n` +  
+        `• Work Email: ${workEmail}\n` +
+        `• Priority Channel: ${vertical}\n` +
+        `• Goal/Notes: ${goal}\n\nThanks!`
+      );
+
+      window.location.href = `mailto:jessagaoinit@gmail.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body> 
+</html>
+```[cite: 2]

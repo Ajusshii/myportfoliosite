@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me — Julius Sagaoinit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            surface: '#111114',
+            accentLime: '#D4FF33',
+          },
+        },
+      },
+    };
+  </script>
+
+<style>
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 1000ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+</style>
+
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased">
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-obsidian/85 border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="text-sm font-semibold text-zinc-300 hover:text-accentLime transition-colors">
+        ← Back to Portfolio
+      </a>
+      <a href="index.html" class="px-4 py-2 rounded-lg bg-accentLime text-zinc-950 font-semibold text-xs sm:text-sm">
+        Get 3 Custom Hooks
+      </a>
+    </div>
+  </header>
+
+  <!-- 1. Hero (Bordered Box + Cutout Slot) -->
+  <section class="relative overflow-hidden border-b border-zinc-800 py-14 sm:py-20">
+  <!-- Background Video -->
+  <video
+    autoplay
+    loop
+    muted
+    playsinline
+    class="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
+  >
+    <!-- Update the src path if your video is inside a subfolder like "ads/" -->
+    <source src="YOUR_HOSTED_URL/blabackground.mp4" type="video/mp4" />
+  </video>
+
+  <!-- Subtle Dark Overlay for text contrast -->
+  <div class="absolute inset-0 bg-black/35 z-0 pointer-events-none"></div>
+
+  <!-- Foreground Content -->
+  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+    <div class="md:col-span-5 flex justify-center">
+  <img
+    src="ads/2x2pic3.png"
+    alt="Julius Sagaoinit"
+    class="w-full max-w-md h-auto object-contain drop-shadow-2xl"
+  />
+</div>
+
+
+    <div class="md:col-span-7 border border-zinc-700/80 p-6 sm:p-8 bg-surface/0 backdrop-blur-sm">
+  <p class="font-mono text-xs uppercase tracking-widest text-accentLime">Hello! I'm</p>
+  <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mt-2">Julius Sagaoinit</h1>
+  <p class="text-zinc-300 mt-3 text-base sm:text-lg">
+    BSIT Graduate and Self-taught AI UGC Producer &amp; <br>Short-Form Ad Editor <br>
+    (Can also be your over all Virtual Assistant or Executive Assistant)
+  </p>
+  <a href="#works" class="inline-block mt-6 font-mono text-xs uppercase tracking-wider text-accentLime hover:underline">
+    Sample Works ↓
+  </a>
+</div>
+  </div>
+</section>
+
+
+  <!-- 2. Who am I? (Light Contrast Band) -->
+  <section class="bg-zinc-200 text-zinc-900 py-14 sm:py-16 border-b border-zinc-300">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7">
+        <div class="h-1 w-16 bg-zinc-900 mb-4"></div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Who am I?</h2>
+        <p class="mt-4 text-zinc-700 leading-relaxed">
+          I’m a 23-year-old BS Information Technology graduate (Class of 2025) who was passionate about the course I chose, with a foundation in hands-on web, database, and UI delivery. Alongside my BSIT internship, I am also skilled in various forms like building scroll-stopping creatives and promotional videos made by AI video generation and structured editing workflows. I also do create organizational charts, posters, and flyers. Same as producing slide decks, social media write-ups and captions, and multi-medium graphic design assets.
+        </p>
+      </div>
+      <div class="md:col-span-5 flex justify-center md:justify-end relative h-[280px] sm:h-[340px]">
+        <!-- Back grayscale shadow layer -->
+        <img
+          src="ads/2x2pic3.png"
+          alt=""
+          aria-hidden="true"
+          class="absolute bottom-0 right-16 sm:right-24 h-[90%] w-auto object-contain grayscale opacity-90 pointer-events-none select-none"
+        />
+        <!-- Front full-color cutout -->
+        <img
+          src="ads/2x2pic3.png"
+          alt="Julius Sagaoinit"
+          class="relative z-10 bottom-0 h-full w-auto object-contain drop-shadow-xl"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. More About Me (Dark Band) -->
+  <section class="bg-surface py-14 sm:py-16 border-b border-zinc-800">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+    <div class="md:col-span-5">
+      <div class="aspect-[4/5] w-full bg-white rounded-2xl overflow-hidden border border-zinc-700">
+        <img
+          src="ads/gradpic.png"
+          alt="Julius Sagaoinit graduation portrait"
+          class="w-full h-full object-cover object-center scale-[2.35]"
+        />
+      </div>
+    </div>
+    <div class="md:col-span-7 space-y-4">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white border-b border-zinc-700 pb-2">More About Me</h2>
+      <ul class="space-y-2.5 text-sm text-zinc-300 list-disc pl-5">
+        <li><strong class="text-white">Education &amp; Systems:</strong> BSIT background with hands-on web, database, and UI delivery.</li>
+        <li><strong class="text-white">Coaching &amp; Ops:</strong> Experience structuring scripts, QA checks, and repeatable workflows.</li>
+        <li><strong class="text-white">Ad Production:</strong> Hook testing, native captions, and 9:16 exports for Meta, TikTok, and Shorts.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+  <!-- 4. My Tools (Light Band) -->
+  <section class="bg-zinc-100 text-zinc-900 py-14 sm:py-16 border-b border-zinc-300">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <h2 class="text-3xl font-extrabold tracking-tight">My Tools</h2>
+      <p class="text-xs font-mono text-zinc-600 mt-1">Local &amp; Paid-Social Stack</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3 font-mono text-xs font-semibold">
+        <span class="px-4 py-2 rounded-lg bg-zinc-900 text-white">ComfyUI</span>
+        <span class="px-4 py-2 rounded-lg bg-zinc-900 text-white">Wan 2.2</span>
+        <span class="px-4 py-2 rounded-lg bg-zinc-900 text-white">CapCut</span>
+        <span class="px-4 py-2 rounded-lg bg-zinc-900 text-white">VS Code</span>
+        <span class="px-4 py-2 rounded-lg bg-zinc-900 text-white">ffmpeg / yt-dlp</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Sample Works (3-Column 9:16 Grid) -->
+  <section id="works" class="bg-obsidian py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <h2 class="text-3xl font-extrabold text-white text-right mb-8">Sample Works</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+
+
+        <a href="index.html" class="block bg-surface border border-zinc-800 rounded-xl p-3 hover:border-accentLime transition-colors">
+          <div class="aspect-[9/16] rounded-lg overflow-hidden bg-zinc-950">
+            <img src="ads/malemodel.png" alt="Men Skincare Routine" class="w-full h-full object-cover" />
+          </div>
+          <p class="font-mono text-[11px] text-accentLime mt-3">2026 · DTC</p>
+          <p class="font-bold text-sm text-white">Men Skincare Routine</p>
+        </a>
+
+
+        <a href="index.html" class="block bg-surface border border-zinc-800 rounded-xl p-3 hover:border-accentLime transition-colors">
+          <div class="aspect-[9/16] rounded-lg overflow-hidden bg-zinc-950">
+            <img src="ads/saaspic.jpg" alt="SaaS Demo Ad" class="w-full h-full object-cover" />
+          </div>
+          <p class="font-mono text-[11px] text-accentLime mt-3">2026 · SAAS</p>
+          <p class="font-bold text-sm text-white">SaaS Advertising</p>
+        </a>
+
+
+        <a href="index.html" class="block bg-surface border border-zinc-800 rounded-xl p-3 hover:border-accentLime transition-colors">
+          <div class="aspect-[9/16] rounded-lg overflow-hidden bg-zinc-950">
+            <img src="ads/foodpic.jpg" alt="SaaS Demo Ad" class="w-full h-full object-cover" />
+          </div>
+          <p class="font-mono text-[11px] text-accentLime mt-3">2026 · F&amp;B</p>
+          <p class="font-bold text-sm text-white">Food &amp; Beverage</p>
+        </a>
+
+
+      </div>
+    </div>
+  </section>
+</body>
+</html>
