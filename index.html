@@ -91,6 +91,37 @@
     }
     .paused .animate-ken-burns {
       animation-play-state: paused;
+
+
+          /* Solid (zero-transparency) play/pause button while playing */
+    .toggle-btn {
+      opacity: 1;
+      background-color: #ffffff;
+      color: #09090b;
+      transition: opacity 120ms ease-out, transform 150ms ease-out;
+    }
+
+    /* Quick fade to transparent once the card is playing */
+    .video-player-box:not(.paused) .toggle-btn {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Bring the button back solid on hover so you can pause */
+    .video-player-box:not(.paused):hover .toggle-btn,
+    .video-player-box:not(.paused) .toggle-btn:focus-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .video-player-box:not(.paused) .card-chrome {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .video-player-box:not(.paused):hover .card-chrome {
+      opacity: 1;
+    }
+
     }
   </style>
 </head>
@@ -223,52 +254,55 @@
           <div class="video-player-box paused relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer select-none" onclick="toggleAdPreview(this)">
             
             <!-- Real Video Player -->
-            <video 
-              class="w-full h-full object-cover" 
-              src="YOUR_HOSTED_URL/maleskincare.mp4"
-              poster="ads/malemodel.png"
-              loop 
-              playsinline
-              preload="metadata"
-            ></video>
+                        <iframe
+  src="https://player.vimeo.com/video/1258155793?loop=1&autopause=1&dnt=1&title=0&byline=0&portrait=0"
+  class="vimeo-frame absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
+  allow="autoplay; fullscreen; picture-in-picture"
+  title="Men Skincare Routine"
+></iframe>
 
-            <!-- Subtle gradient overlay so badges remain readable -->
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45 transition-opacity duration-300 group-[:not(.paused)]:opacity-30"></div>
 
-            <!-- Top Overlay: Platform & Hook Type -->
-            <div class="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono font-semibold text-white">
-                TIKTOK / REELS
-              </span>
-              <span class="px-2 py-1 rounded-md bg-accentLime text-zinc-950 text-[10px] font-mono font-bold">
-                0:24 · HOOK A
-              </span>
+
+            <!-- Center Play / Pause Button (zero transparency while playing) -->
+            <div class="play-badge absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
+              <button
+                type="button"
+                aria-label="Play or pause video"
+                class="toggle-btn pointer-events-auto w-12 h-12 rounded-full flex items-center justify-center shadow-xl transition-transform hover:scale-105"
+                onclick="event.stopPropagation(); toggleAdPreview(this.closest('.video-player-box'));"
+              >
+                <svg class="icon-play w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="icon-pause hidden w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+              </button>
             </div>
 
-            <!-- Center Play/Resume Icon (hidden while playing) -->
-            <div class="pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-200 group-[:not(.paused)]:opacity-0 group-[:not(.paused)]:pointer-events-none">
-              <div class="play-badge w-12 h-12 rounded-full bg-white/95 text-zinc-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
-                <svg class="play-icon w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-            </div>
+            <!-- Overlays (hidden during playback, visible on hover) -->
+            <div class="card-chrome transition-opacity duration-200">
+              <!-- Subtle gradient overlay so badges remain readable -->
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45 transition-opacity duration-300 group-[:not(.paused)]:opacity-30"></div>
 
-            <!-- Bottom Status Bar -->
-            <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-zinc-200 bg-black/60 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
-              <span class="status-label">TAP TO PLAY AD</span>
-              <div class="flex items-end gap-0.5 h-3.5">
-                <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
-                <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
-                <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
-                <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+              <!-- Top Overlay: Platform & Hook Type -->
+              
+
+              <!-- Bottom Status Bar -->
+              <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-zinc-200 bg-black/60 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
+                <span class="status-label">TAP TO PLAY AD</span>
+                <div class="flex items-end gap-0.5 h-3.5">
+                  <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                  <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                  <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                  <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
+                </div>
               </div>
             </div>
           </div>
+
 
           <!-- Ad Metadata & Conversion Angle -->
           <div class="mt-3.5 px-1">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-mono text-accentLime uppercase font-semibold">Men's Grooming / DTC</span>
-              <span class="text-[11px] font-mono text-zinc-400">3.4% Thumbstop</span>
+
             </div>
             <h3 class="font-bold text-base text-white mt-1">Men Skincare Routine</h3>
             <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
@@ -278,66 +312,66 @@
         </div>
 
         <div class="mt-3 pt-2.5 border-t border-zinc-800/80 px-1 flex items-center justify-between text-[11px] font-mono text-zinc-400">
-          <span>AI Actor + Product B-Roll</span>
-          <span class="text-emerald-400 font-semibold">Meta / TikTok</span>
+          
+          
         </div>
       </article>
 
       <!-- SAMPLE 2: B2B / PRODUCTIVITY SAAS -->
       <article data-category="saas" class="ad-card group bg-surface border border-zinc-800/90 rounded-2xl p-3 flex flex-col justify-between hover:border-zinc-700 transition-all">
         <div>
-          <div class="video-player-box paused relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer select-none" onclick="toggleAdPreview(this)">
+                    <div class="video-player-box paused relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer select-none" onclick="toggleAdPreview(this)">
             <!-- Real Video Player -->
-            <video 
-              class="w-full h-full object-cover" 
-              src="YOUR_HOSTED_URL/saas.mp4" 
-              poster="ads/saaspic.jpg"
-              loop 
-              playsinline
-              preload="metadata"
-            ></video>
+            <iframe
+  src="https://player.vimeo.com/video/1258155806?loop=1&autopause=1&dnt=1&title=0&byline=0&portrait=0"
+  class="vimeo-frame absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
+  allow="autoplay; fullscreen; picture-in-picture"
+  title="Men Skincare Routine"
+></iframe>
 
-            <!-- Subtle gradient overlay so badges remain readable -->
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45 transition-opacity duration-300 group-[:not(.paused)]:opacity-30"></div>
 
-            <div class="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono font-semibold text-white">
-                YT SHORTS / META
-              </span>
-              <span class="px-2 py-1 rounded-md bg-accentLime text-zinc-950 text-[10px] font-mono font-bold">
-                0:31 · DEMO
-              </span>
+            <!-- Center Play / Pause Button (zero transparency while playing) -->
+            <div class="play-badge absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
+              <button
+                type="button"
+                aria-label="Play or pause video"
+                class="toggle-btn pointer-events-auto w-12 h-12 rounded-full flex items-center justify-center shadow-xl transition-transform hover:scale-105"
+                onclick="event.stopPropagation(); toggleAdPreview(this.closest('.video-player-box'));"
+              >
+                <svg class="icon-play w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="icon-pause hidden w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+              </button>
             </div>
 
-            <!-- Center Play/Resume Icon (hidden while playing) -->
-            <div class="pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-200 group-[:not(.paused)]:opacity-0 group-[:not(.paused)]:pointer-events-none">
-              <div class="play-badge w-12 h-12 rounded-full bg-white/95 text-zinc-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
-                <svg class="play-icon w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-            </div>
+            <!-- Overlays (hidden during playback, visible on hover) -->
+            <div class="card-chrome transition-opacity duration-200">
+              <!-- Subtle gradient overlay so badges remain readable -->
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45 transition-opacity duration-300 group-[:not(.paused)]:opacity-30"></div>
 
-            <div class="pointer-events-none absolute bottom-3 left-3 right-3 space-y-2">
-              <div class="inline-block bg-black/80 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
-                <p class="caption-text text-xs font-extrabold text-white leading-snug tracking-tight" data-lines='["\"Stop manually cleaning CRM spreadsheets on Fridays.\"","\"Watch this AI agent enrich 500 leads in 12 seconds.\"","\"Start your free workspace—no card needed.\""]'>
-                  "Stop manually cleaning CRM spreadsheets on Fridays."
-                </p>
-              </div>
-              <div class="flex items-center justify-between text-[10px] font-mono text-zinc-300">
-                <span class="status-label">TAP TO PREVIEW PACING</span>
-                <div class="flex items-end gap-0.5 h-4">
+              
+
+              <div class="pointer-events-none absolute bottom-3 left-3 right-3 space-y-2">
+                <div class="inline-block bg-black/80 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
+                  
+                </div>
+                <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-zinc-200 bg-black/60 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
+                <span class="status-label">TAP TO PLAY AD</span>
+                <div class="flex items-end gap-0.5 h-3.5">
                   <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
                   <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
                   <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
                   <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
                 </div>
               </div>
+              </div>
             </div>
           </div>
+
 
           <div class="mt-3.5 px-1">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-mono text-accentLime uppercase font-semibold">AI Productivity SaaS</span>
-              <span class="text-[11px] font-mono text-zinc-400">-41% Trial CPA</span>
+              
             </div>
             <h3 class="font-bold text-base text-white mt-1">Software as a Service Advertising</h3>
             <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
@@ -347,67 +381,63 @@
         </div>
 
         <div class="mt-3 pt-2.5 border-t border-zinc-800/80 px-1 flex items-center justify-between text-[11px] font-mono text-zinc-400">
-          <span>HeyGen + Screen Motion</span>
-          <span class="text-emerald-400 font-semibold">B2B SaaS</span>
+          
         </div>
       </article>
 
       <!-- SAMPLE 3: FUNCTIONAL BEVERAGE / CPG -->
       <article data-category="ecom" class="ad-card group bg-surface border border-zinc-800/90 rounded-2xl p-3 flex flex-col justify-between hover:border-zinc-700 transition-all">
         <div>
-          <div class="video-player-box paused relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer select-none" onclick="toggleAdPreview(this)">
-            
-            <video 
-              class="w-full h-full object-cover" 
-              src="YOUR_HOSTED_URL/food.mp4" 
-              poster="ads/foodpic.jpg"
-              loop 
-              playsinline
-              preload="metadata"
-            ></video>
-            
-            
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45 transition-opacity duration-300 group-[:not(.paused)]:opacity-30"></div>
+                    <div class="video-player-box paused relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer select-none" onclick="toggleAdPreview(this)">
+            <!-- Real Video Player -->
+            <iframe
+  src="https://player.vimeo.com/video/1258155791?loop=1&autopause=1&dnt=1&title=0&byline=0&portrait=0"
+  class="vimeo-frame absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
+  allow="autoplay; fullscreen; picture-in-picture"
+  title="Men Skincare Routine"
+></iframe>
 
 
-            <div class="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono font-semibold text-white">
-                TIKTOK SHOP
-              </span>
-              <span class="px-2 py-1 rounded-md bg-accentLime text-zinc-950 text-[10px] font-mono font-bold">
-                0:19 · FAST CUT
-              </span>
+            <!-- Center Play / Pause Button (zero transparency while playing) -->
+            <div class="play-badge absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
+              <button
+                type="button"
+                aria-label="Play or pause video"
+                class="toggle-btn pointer-events-auto w-12 h-12 rounded-full flex items-center justify-center shadow-xl transition-transform hover:scale-105"
+                onclick="event.stopPropagation(); toggleAdPreview(this.closest('.video-player-box'));"
+              >
+                <svg class="icon-play w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="icon-pause hidden w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+              </button>
             </div>
 
-            <!-- Center Play/Resume Icon (hidden while playing) -->
-            <div class="pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-200 group-[:not(.paused)]:opacity-0 group-[:not(.paused)]:pointer-events-none">
-              <div class="play-badge w-12 h-12 rounded-full bg-white/95 text-zinc-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
-                <svg class="play-icon w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-            </div>
+            <!-- Overlays (hidden during playback, visible on hover) -->
+            <div class="card-chrome transition-opacity duration-200">
+              <!-- Subtle gradient overlay so badges remain readable -->
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45 transition-opacity duration-300 group-[:not(.paused)]:opacity-30"></div>
 
-            <div class="pointer-events-none absolute bottom-3 left-3 right-3 space-y-2">
-              <div class="inline-block bg-black/80 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
-                <p class="caption-text text-xs font-extrabold text-white leading-snug tracking-tight" data-lines='["\"3 Reasons your afternoon iced coffee causes brain fog:\"","\"200mg L-Theanine + zero crash energy in 10 mins.\"","\"Grab the 12-pack starter box with free shaker.\""]'>
-                  "3 Reasons your afternoon iced coffee causes brain fog:"
-                </p>
-              </div>
-              <div class="flex items-center justify-between text-[10px] font-mono text-zinc-300">
-                <span class="status-label">TAP TO PREVIEW PACING</span>
-                <div class="flex items-end gap-0.5 h-4">
+              
+
+              <div class="pointer-events-none absolute bottom-3 left-3 right-3 space-y-2">
+                
+                <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-zinc-200 bg-black/60 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
+                <span class="status-label">TAP TO PLAY AD</span>
+                <div class="flex items-end gap-0.5 h-3.5">
                   <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
                   <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
                   <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
                   <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
                 </div>
               </div>
+              </div>
             </div>
           </div>
+
 
           <div class="mt-3.5 px-1">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-mono text-accentLime uppercase font-semibold">CPG / Nootropics</span>
-              <span class="text-[11px] font-mono text-zinc-400">2.9x Cold ROAS</span>
+              
             </div>
             <h3 class="font-bold text-base text-white mt-1">Food & Beverage / Local Brand</h3>
             <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
@@ -417,58 +447,56 @@
         </div>
 
         <div class="mt-3 pt-2.5 border-t border-zinc-800/80 px-1 flex items-center justify-between text-[11px] font-mono text-zinc-400">
-          <span>ElevenLabs + Kling Gen</span>
-          <span class="text-emerald-400 font-semibold">TikTok Shop</span>
+          
         </div>
       </article>
 
       <!-- SAMPLE 4: CONSUMER AI / MOBILE APP -->
       <article data-category="saas" class="ad-card group bg-surface border border-zinc-800/90 rounded-2xl p-3 flex flex-col justify-between hover:border-zinc-700 transition-all">
         <div>
-          <div class="video-player-box paused relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer select-none" onclick="toggleAdPreview(this)">
-            
-            <video 
-              class="w-full h-full object-cover" 
-              src="YOUR_HOSTED_URL/gadget.mp4" 
-              poster="ads/gadgetpic.jpg"
-              loop 
-              playsinline
-              preload="metadata"
-            ></video>
-            
-            
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45 transition-opacity duration-300 group-[:not(.paused)]:opacity-30"></div>
+                    <div class="video-player-box paused relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer select-none" onclick="toggleAdPreview(this)">
+            <!-- Real Video Player -->
+            <iframe
+  src="https://player.vimeo.com/video/1258155792?loop=1&autopause=1&dnt=1&title=0&byline=0&portrait=0"
+  class="vimeo-frame absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
+  allow="autoplay; fullscreen; picture-in-picture"
+  title="Men Skincare Routine"
+></iframe>
 
-            <div class="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono font-semibold text-white">
-                IG REELS / TIKTOK
-              </span>
-              <span class="px-2 py-1 rounded-md bg-accentLime text-zinc-950 text-[10px] font-mono font-bold">
-                0:22 · POV HOOK
-              </span>
+
+            <!-- Center Play / Pause Button (zero transparency while playing) -->
+            <div class="play-badge absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
+              <button
+                type="button"
+                aria-label="Play or pause video"
+                class="toggle-btn pointer-events-auto w-12 h-12 rounded-full flex items-center justify-center shadow-xl transition-transform hover:scale-105"
+                onclick="event.stopPropagation(); toggleAdPreview(this.closest('.video-player-box'));"
+              >
+                <svg class="icon-play w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="icon-pause hidden w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+              </button>
             </div>
 
-            <!-- Center Play/Resume Icon (hidden while playing) -->
-            <div class="pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-200 group-[:not(.paused)]:opacity-0 group-[:not(.paused)]:pointer-events-none">
-              <div class="play-badge w-12 h-12 rounded-full bg-white/95 text-zinc-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
-                <svg class="play-icon w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-            </div>
+            <!-- Overlays (hidden during playback, visible on hover) -->
+            <div class="card-chrome transition-opacity duration-200">
+              <!-- Subtle gradient overlay so badges remain readable -->
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45 transition-opacity duration-300 group-[:not(.paused)]:opacity-30"></div>
 
-            <div class="pointer-events-none absolute bottom-3 left-3 right-3 space-y-2">
-              <div class="inline-block bg-black/80 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
-                <p class="caption-text text-xs font-extrabold text-white leading-snug tracking-tight" data-lines='["\"POV: You speak 0 Spanish and land in Madrid.\"","\"Real-time voice translation in under 0.4 seconds.\"","\"Download free on iOS before your next flight.\""]'>
-                  "POV: You speak 0 Spanish and land in Madrid."
-                </p>
-              </div>
-              <div class="flex items-center justify-between text-[10px] font-mono text-zinc-300">
-                <span class="status-label">TAP TO PREVIEW PACING</span>
-                <div class="flex items-end gap-0.5 h-4">
+              
+
+              <div class="pointer-events-none absolute bottom-3 left-3 right-3 space-y-2">
+                <div class="inline-block bg-black/80 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
+                  
+                </div>
+                <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-zinc-200 bg-black/60 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
+                <span class="status-label">TAP TO PLAY AD</span>
+                <div class="flex items-end gap-0.5 h-3.5">
                   <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
                   <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
                   <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
                   <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
                 </div>
+              </div>
               </div>
             </div>
           </div>
@@ -476,7 +504,7 @@
           <div class="mt-3.5 px-1">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-mono text-accentLime uppercase font-semibold">Consumer AI App</span>
-              <span class="text-[11px] font-mono text-zinc-400">$1.18 CPI</span>
+              
             </div>
             <h3 class="font-bold text-base text-white mt-1">E-Commerce (Tech / Gadget)</h3>
             <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
@@ -486,8 +514,7 @@
         </div>
 
         <div class="mt-3 pt-2.5 border-t border-zinc-800/80 px-1 flex items-center justify-between text-[11px] font-mono text-zinc-400">
-          <span>Arcads + CapCut Pro</span>
-          <span class="text-emerald-400 font-semibold">App Install</span>
+          
         </div>
       </article>
 
@@ -683,17 +710,43 @@
   </footer>
 
   <!-- ==================== INTERACTIVE SCRIPT (VANILLA JS, ZERO DEPENDENCIES) ==================== -->
+    <script src="https://player.vimeo.com/api/player.js"></script>
   <script>
-    // Track caption cycling intervals for simulated video cards
+    // Track caption cycling intervals & Vimeo Player instances
     const activeIntervals = new WeakMap();
+    const vimeoPlayers = new WeakMap();
+
+    function getVimeoPlayer(cardEl) {
+      const iframe = cardEl.querySelector('iframe.vimeo-frame');
+      if (!iframe || typeof Vimeo === 'undefined') return null;
+      if (!vimeoPlayers.has(cardEl)) {
+        vimeoPlayers.set(cardEl, new Vimeo.Player(iframe));
+      }
+      return vimeoPlayers.get(cardEl);
+    }
+
+    function setCardButtonState(cardEl, isPlaying) {
+      const playIcon = cardEl.querySelector('.icon-play');
+      const pauseIcon = cardEl.querySelector('.icon-pause');
+      const toggleBtn = cardEl.querySelector('.toggle-btn');
+
+      if (playIcon) playIcon.classList.toggle('hidden', isPlaying);
+      if (pauseIcon) pauseIcon.classList.toggle('hidden', !isPlaying);
+
+      if (toggleBtn) {
+        toggleBtn.classList.toggle('opacity-0', isPlaying);
+        toggleBtn.classList.toggle('opacity-100', !isPlaying);
+      }
+    }
+
+    
 
     /**
      * Toggles play/pause state on a 9:16 vertical ad sample card.
      * Hides the center play/resume badge while playing and never shows a pause icon.
      */
     function toggleAdPreview(cardEl) {
-      const isPaused = cardEl.classList.contains('paused');
-      const videoEl = cardEl.querySelector('video');
+      const isPaused = cardEl.classList.contains('paused' ); 
       const playBadge = cardEl.querySelector('.play-badge');
       const statusLabel = cardEl.querySelector('.status-label');
       const captionEl = cardEl.querySelector('.caption-text');
@@ -707,12 +760,14 @@
 
       if (isPaused) {
         // Start playback
-        cardEl.classList.remove('paused');
+        cardEl.classList.remove('paused'); setCardButtonState(cardEl, true);
         if (playBadge) playBadge.classList.add('opacity-0');
-        if (statusLabel) statusLabel.textContent = 'PLAYING HOOK PREVIEW';
+        
 
-        if (videoEl) {
-          videoEl.play().catch(() => {});
+        const player = getVimeoPlayer(cardEl);
+        if (player) {
+          player.setMuted(false).catch(() => {});
+          player.play().catch(() => {});
         }
 
         // Cycle dynamic native captions to demonstrate pacing
@@ -736,13 +791,16 @@
 
     function stopCardPlayback(cardEl) {
       cardEl.classList.add('paused');
-      const videoEl = cardEl.querySelector('video');
       const playBadge = cardEl.querySelector('.play-badge');
       const statusLabel = cardEl.querySelector('.status-label');
 
       if (playBadge) playBadge.classList.remove('opacity-0');
       if (statusLabel) statusLabel.textContent = 'TAP TO PREVIEW PACING';
-      if (videoEl) videoEl.pause();
+
+      const player = getVimeoPlayer(cardEl);
+      if (player) {
+        player.pause().catch(() => {});
+      }
 
       if (activeIntervals.has(cardEl)) {
         clearInterval(activeIntervals.get(cardEl));
@@ -808,7 +866,7 @@
       const subject = encodeURIComponent(`3 Custom Ad Hooks Request — ${brandUrl}`);
       const body = encodeURIComponent(
         `Hi Julius,\n\nI'd love to get 3 custom AI UGC ad hook concepts for our brand:\n\n` +
-        `• Website/Product: ${brandUrl}\n` +  
+        `• Website/Product: ${brandUrl}\n` +
         `• Work Email: ${workEmail}\n` +
         `• Priority Channel: ${vertical}\n` +
         `• Goal/Notes: ${goal}\n\nThanks!`
@@ -817,6 +875,9 @@
       window.location.href = `mailto:jessagaoinit@gmail.com?subject=${subject}&body=${body}`;
     }
   </script>
+
+
+
 </body> 
 </html>
 ```[cite: 2]
