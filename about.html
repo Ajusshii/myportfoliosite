@@ -53,45 +53,45 @@
 
   <!-- 1. Hero (Bordered Box + Cutout Slot) -->
   <section class="relative overflow-hidden border-b border-zinc-800 py-14 sm:py-20">
-  <!-- Background Video -->
-  <video
-    autoplay
-    loop
-    muted
-    playsinline
-    class="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
-  >
-    <!-- Update the src path if your video is inside a subfolder like "ads/" -->
-    <source src="YOUR_HOSTED_URL/blabackground.mp4" type="video/mp4" />
-  </video>
+  <!-- Background Video (Vimeo true background mode) -->
+  <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+    <iframe
+      src="https://player.vimeo.com/video/1258155794?background=1&autoplay=1&muted=1&loop=1&autopause=0&dnt=1"
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[177.78vh] min-w-full h-[56.25vw] min-h-full"
+      allow="autoplay; fullscreen; picture-in-picture"
+      tabindex="-1"
+      aria-hidden="true"
+      title="Background Video"
+    ></iframe>
+  </div>
 
   <!-- Subtle Dark Overlay for text contrast -->
-  <div class="absolute inset-0 bg-black/35 z-0 pointer-events-none"></div>
+  <div class="pointer-events-none absolute inset-0 z-10 bg-black/35"></div>
 
   <!-- Foreground Content -->
-  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+  <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
     <div class="md:col-span-5 flex justify-center">
-  <img
-    src="ads/2x2pic3.png"
-    alt="Julius Sagaoinit"
-    class="w-full max-w-md h-auto object-contain drop-shadow-2xl"
-  />
-</div>
-
+      <img
+        src="ads/2x2pic3.png"
+        alt="Julius Sagaoinit"
+        class="w-full max-w-md h-auto object-contain drop-shadow-2xl"
+      />
+    </div>
 
     <div class="md:col-span-7 border border-zinc-700/80 p-6 sm:p-8 bg-surface/0 backdrop-blur-sm">
-  <p class="font-mono text-xs uppercase tracking-widest text-accentLime">Hello! I'm</p>
-  <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mt-2">Julius Sagaoinit</h1>
-  <p class="text-zinc-300 mt-3 text-base sm:text-lg">
-    BSIT Graduate and Self-taught AI UGC Producer &amp; <br>Short-Form Ad Editor <br>
-    (Can also be your over all Virtual Assistant or Executive Assistant)
-  </p>
-  <a href="#works" class="inline-block mt-6 font-mono text-xs uppercase tracking-wider text-accentLime hover:underline">
-    Sample Works ↓
-  </a>
-</div>
+      <p class="font-mono text-xs uppercase tracking-widest text-accentLime">Hello! I'm</p>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mt-2">Julius Sagaoinit</h1>
+      <p class="text-zinc-300 mt-3 text-base sm:text-lg">
+        BSIT Graduate and Self-taught AI UGC Producer &amp; <br>Short-Form Ad Editor <br>
+        (Can also be your over all Virtual Assistant or Executive Assistant)
+      </p>
+      <a href="#works" class="inline-block mt-6 font-mono text-xs uppercase tracking-wider text-accentLime hover:underline">
+        Sample Works ↓
+      </a>
+    </div>
   </div>
 </section>
+
 
 
   <!-- 2. Who am I? (Light Contrast Band) -->
