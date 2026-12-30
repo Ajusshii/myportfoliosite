@@ -7,12 +7,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Julius Sagaoinit — MY PORTFOLIO</title>
   <meta name="description" content="High-converting AI UGC & short-form video ads for E-Commerce & SaaS. Combining realistic AI actors, generative B-roll, and native pacing for Meta, TikTok, and YouTube Shorts." />
-  
+
   <!-- Google Fonts: Inter & JetBrains Mono for technical/metric accents -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  
+
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -40,19 +40,16 @@
   </script>
 
   <style>
-    /* Custom subtle grid background & utility animations */
-    
     @view-transition {
-  navigation: auto;
-}
+      navigation: auto;
+    }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 1000ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 1000ms;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-    
     body {
       background-color: #09090B;
       color: #FAFAFA;
@@ -61,7 +58,7 @@
 
     .bg-grid-pattern {
       background-size: 44px 44px;
-      background-image: 
+      background-image:
         linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     }
@@ -93,9 +90,9 @@
     }
     .paused .animate-ken-burns {
       animation-play-state: paused;
+    }
 
-
-          /* Solid (zero-transparency) play/pause button while playing */
+    /* Play/pause button & chrome visibility (fixed top-level CSS rules) */
     .toggle-btn {
       opacity: 1;
       background-color: #ffffff;
@@ -103,13 +100,11 @@
       transition: opacity 120ms ease-out, transform 150ms ease-out;
     }
 
-    /* Quick fade to transparent once the card is playing */
     .video-player-box:not(.paused) .toggle-btn {
       opacity: 0;
       pointer-events: none;
     }
 
-    /* Bring the button back solid on hover so you can pause */
     .video-player-box:not(.paused):hover .toggle-btn,
     .video-player-box:not(.paused) .toggle-btn:focus-visible {
       opacity: 1;
@@ -123,8 +118,6 @@
     .video-player-box:not(.paused):hover .card-chrome {
       opacity: 1;
     }
-
-    }
   </style>
 </head>
 <body class="bg-obsidian text-zinc-100 font-sans selection:bg-accentLime selection:text-zinc-950 overflow-x-hidden">
@@ -132,7 +125,6 @@
   <!-- ==================== TOP NAVIGATION ==================== -->
   <header class="sticky top-0 z-50 backdrop-blur-md bg-obsidian/85 border-b border-zinc-800/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <!-- Brand / Creator Identity -->
       <a href="#" class="flex items-center gap-2.5 group">
         <div class="w-8 h-8 rounded-lg bg-accentLime text-zinc-950 font-extrabold flex items-center justify-center text-sm tracking-tighter shadow-sm group-hover:scale-105 transition-transform">
           JS
@@ -143,7 +135,6 @@
         </div>
       </a>
 
-      <!-- Desktop Links -->
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
         <a href="#samples" class="hover:text-white transition-colors">Ad Samples</a>
         <a href="#edge" class="hover:text-white transition-colors">The Edge</a>
@@ -151,7 +142,6 @@
         <a href="about.html" class="hover:text-white transition-colors">About Me</a>
       </nav>
 
-      <!-- Header CTA -->
       <div class="flex items-center gap-3">
         <a href="#contact" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-white text-zinc-950 hover:bg-accentLime font-semibold text-xs sm:text-sm transition-colors shadow-sm">
           Get 3 Custom Hooks
@@ -160,29 +150,24 @@
     </div>
   </header>
 
-  <!-- ==================== 1. HERO SECTION (ABOVE THE FOLD) ==================== -->
+  <!-- ==================== 1. HERO SECTION ==================== -->
   <section class="relative bg-grid-pattern border-b border-zinc-800/80 pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
-    <!-- Subtle Ambient Glow -->
     <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[280px] bg-accentLime/10 blur-[120px] rounded-full"></div>
 
     <div class="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
-      <!-- Availability / Positioning Pill -->
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs font-medium text-zinc-300 mb-6 shadow-sm">
         <span class="w-2 h-2 rounded-full bg-accentLime animate-pulse"></span>
         <span>Booking Q1/Q2 Creative Sprints · Meta, TikTok & Shorts</span>
       </div>
 
-      <!-- Outcome-Focused Headline (3-Second Clarity) -->
       <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08] max-w-4xl mx-auto">
         High-Converting <span class="text-accentLime">AI UGC</span> & Short-Form Video Ads for E-Commerce & SaaS
       </h1>
 
-      <!-- Competitive Edge Sub-Headline -->
       <p class="mt-5 sm:mt-6 text-base sm:text-xl text-zinc-300 max-w-2xl mx-auto leading-relaxed font-normal">
         Stop waiting 3 weeks for creator shipments. I combine <strong class="text-white font-semibold">hyper-realistic AI actors</strong>, <strong class="text-white font-semibold">generative B-roll</strong>, and <strong class="text-white font-semibold">native retention editing</strong> engineered to lower CPA on Meta, TikTok, and YouTube Shorts.
       </p>
 
-      <!-- Primary & Secondary CTAs -->
       <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
         <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-accentLime hover:bg-[#c5f222] text-zinc-950 font-bold text-base transition-all shadow-lg shadow-accentLime/10 hover:scale-[1.01]">
           <span>Get 3 Custom Ad Hooks</span>
@@ -199,7 +184,6 @@
         </a>
       </div>
 
-      <!-- Quick Proof / Speed & Performance Badges -->
       <div class="mt-10 sm:mt-12 pt-8 border-t border-zinc-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto text-left sm:text-center">
         <div class="bg-zinc-900/50 sm:bg-transparent p-3 sm:p-0 rounded-xl border border-zinc-800/60 sm:border-0">
           <div class="font-mono text-lg sm:text-xl font-bold text-white">48 Hours</div>
@@ -221,7 +205,7 @@
     </div>
   </section>
 
-  <!-- ==================== 2. SELECTED AD SAMPLES (9:16 VERTICAL SHOWCASE) ==================== -->
+  <!-- ==================== 2. SELECTED AD SAMPLES ==================== -->
   <section id="samples" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
       <div>
@@ -232,40 +216,34 @@
         </p>
       </div>
 
-      <!-- Niche Filter Pills -->
       <div class="flex flex-wrap gap-2" id="filter-buttons">
-        <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-zinc-950 transition-colors">
+        <button type="button" data-filter="all" class="filter-btn active px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-zinc-950 transition-colors">
           All Ads (4)
         </button>
-        <button data-filter="ecom" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800 transition-colors">
+        <button type="button" data-filter="ecom" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800 transition-colors">
           E-Commerce / DTC
         </button>
-        <button data-filter="saas" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800 transition-colors">
+        <button type="button" data-filter="saas" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800 transition-colors">
           SaaS & AI Apps
         </button>
       </div>
     </div>
 
-    <!-- 4-Card Responsive Grid of Vertical (9:16) Video Players -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="ad-grid">
 
-      <!-- SAMPLE 1: E-COMMERCE SKINCARE -->
+      <!-- SAMPLE 1 -->
       <article data-category="ecom" class="ad-card group bg-surface border border-zinc-800/90 rounded-2xl p-3 flex flex-col justify-between hover:border-zinc-700 transition-all">
         <div>
-          <!-- 9:16 Vertical Video Container -->
           <div class="video-player-box paused relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer select-none" onclick="toggleAdPreview(this)">
-            
-            <!-- Real Video Player -->
-                        <iframe
-  src="https://player.vimeo.com/video/1258155793?loop=1&autopause=1&dnt=1&title=0&byline=0&portrait=0"
-  class="vimeo-frame absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
-  allow="autoplay; fullscreen; picture-in-picture"
-  title="Men Skincare Routine"
-></iframe>
+            <iframe
+              src="https://player.vimeo.com/video/1258155793?loop=1&autopause=1&dnt=1&title=0&byline=0&portrait=0"
+              class="vimeo-frame absolute inset-0 w-full h-full z-0 pointer-events-none"
+              frameborder="0"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="autoplay; fullscreen; picture-in-picture"
+              title="Men Skincare Routine"
+            ></iframe>
 
-
-
-            <!-- Center Play / Pause Button (zero transparency while playing) -->
             <div class="play-badge absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
               <button
                 type="button"
@@ -278,15 +256,8 @@
               </button>
             </div>
 
-            <!-- Overlays (hidden during playback, visible on hover) -->
             <div class="card-chrome transition-opacity duration-200">
-              <!-- Subtle gradient overlay so badges remain readable -->
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45 transition-opacity duration-300 group-[:not(.paused)]:opacity-30"></div>
-
-              <!-- Top Overlay: Platform & Hook Type -->
-              
-
-              <!-- Bottom Status Bar -->
               <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-zinc-200 bg-black/60 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
                 <span class="status-label">TAP TO PLAY AD</span>
                 <div class="flex items-end gap-0.5 h-3.5">
@@ -299,40 +270,29 @@
             </div>
           </div>
 
-
-          <!-- Ad Metadata & Conversion Angle -->
           <div class="mt-3.5 px-1">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono text-accentLime uppercase font-semibold">Men's Grooming / DTC</span>
-
-            </div>
+            <span class="text-[11px] font-mono text-accentLime uppercase font-semibold">Men's Grooming / DTC</span>
             <h3 class="font-bold text-base text-white mt-1">Men Skincare Routine</h3>
             <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
               <strong class="text-zinc-200">Hook:</strong> Direct-to-camera bathroom mirror testimonial + product texture B-roll.
             </p>
           </div>
         </div>
-
-        <div class="mt-3 pt-2.5 border-t border-zinc-800/80 px-1 flex items-center justify-between text-[11px] font-mono text-zinc-400">
-          
-          
-        </div>
       </article>
 
-      <!-- SAMPLE 2: B2B / PRODUCTIVITY SAAS -->
+      <!-- SAMPLE 2 -->
       <article data-category="saas" class="ad-card group bg-surface border border-zinc-800/90 rounded-2xl p-3 flex flex-col justify-between hover:border-zinc-700 transition-all">
         <div>
-                    <div class="video-player-box paused relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer select-none" onclick="toggleAdPreview(this)">
-            <!-- Real Video Player -->
+          <div class="video-player-box paused relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer select-none" onclick="toggleAdPreview(this)">
             <iframe
-  src="https://player.vimeo.com/video/1258155806?loop=1&autopause=1&dnt=1&title=0&byline=0&portrait=0"
-  class="vimeo-frame absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
-  allow="autoplay; fullscreen; picture-in-picture"
-  title="Men Skincare Routine"
-></iframe>
+              src="https://player.vimeo.com/video/1258155806?loop=1&autopause=1&dnt=1&title=0&byline=0&portrait=0"
+              class="vimeo-frame absolute inset-0 w-full h-full z-0 pointer-events-none"
+              frameborder="0"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="autoplay; fullscreen; picture-in-picture"
+              title="Software as a Service Advertising"
+            ></iframe>
 
-
-            <!-- Center Play / Pause Button (zero transparency while playing) -->
             <div class="play-badge absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
               <button
                 type="button"
@@ -345,18 +305,9 @@
               </button>
             </div>
 
-            <!-- Overlays (hidden during playback, visible on hover) -->
             <div class="card-chrome transition-opacity duration-200">
-              <!-- Subtle gradient overlay so badges remain readable -->
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45 transition-opacity duration-300 group-[:not(.paused)]:opacity-30"></div>
-
-              
-
-              <div class="pointer-events-none absolute bottom-3 left-3 right-3 space-y-2">
-                <div class="inline-block bg-black/80 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
-                  
-                </div>
-                <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-zinc-200 bg-black/60 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
+              <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-zinc-200 bg-black/60 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
                 <span class="status-label">TAP TO PLAY AD</span>
                 <div class="flex items-end gap-0.5 h-3.5">
                   <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
@@ -365,42 +316,32 @@
                   <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
                 </div>
               </div>
-              </div>
             </div>
           </div>
 
-
           <div class="mt-3.5 px-1">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono text-accentLime uppercase font-semibold">AI Productivity SaaS</span>
-              
-            </div>
+            <span class="text-[11px] font-mono text-accentLime uppercase font-semibold">AI Productivity SaaS</span>
             <h3 class="font-bold text-base text-white mt-1">Software as a Service Advertising</h3>
             <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
               <strong class="text-zinc-200">Hook:</strong> Green-screen founder avatar reacting to painful workflow + UI zoom cuts.
             </p>
           </div>
         </div>
-
-        <div class="mt-3 pt-2.5 border-t border-zinc-800/80 px-1 flex items-center justify-between text-[11px] font-mono text-zinc-400">
-          
-        </div>
       </article>
 
-      <!-- SAMPLE 3: FUNCTIONAL BEVERAGE / CPG -->
+      <!-- SAMPLE 3 -->
       <article data-category="ecom" class="ad-card group bg-surface border border-zinc-800/90 rounded-2xl p-3 flex flex-col justify-between hover:border-zinc-700 transition-all">
         <div>
-                    <div class="video-player-box paused relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer select-none" onclick="toggleAdPreview(this)">
-            <!-- Real Video Player -->
+          <div class="video-player-box paused relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer select-none" onclick="toggleAdPreview(this)">
             <iframe
-  src="https://player.vimeo.com/video/1258155791?loop=1&autopause=1&dnt=1&title=0&byline=0&portrait=0"
-  class="vimeo-frame absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
-  allow="autoplay; fullscreen; picture-in-picture"
-  title="Men Skincare Routine"
-></iframe>
+              src="https://player.vimeo.com/video/1258155791?loop=1&autopause=1&dnt=1&title=0&byline=0&portrait=0"
+              class="vimeo-frame absolute inset-0 w-full h-full z-0 pointer-events-none"
+              frameborder="0"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="autoplay; fullscreen; picture-in-picture"
+              title="Food and Beverage Ad"
+            ></iframe>
 
-
-            <!-- Center Play / Pause Button (zero transparency while playing) -->
             <div class="play-badge absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
               <button
                 type="button"
@@ -413,16 +354,9 @@
               </button>
             </div>
 
-            <!-- Overlays (hidden during playback, visible on hover) -->
             <div class="card-chrome transition-opacity duration-200">
-              <!-- Subtle gradient overlay so badges remain readable -->
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45 transition-opacity duration-300 group-[:not(.paused)]:opacity-30"></div>
-
-              
-
-              <div class="pointer-events-none absolute bottom-3 left-3 right-3 space-y-2">
-                
-                <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-zinc-200 bg-black/60 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
+              <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-zinc-200 bg-black/60 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
                 <span class="status-label">TAP TO PLAY AD</span>
                 <div class="flex items-end gap-0.5 h-3.5">
                   <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
@@ -431,42 +365,32 @@
                   <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
                 </div>
               </div>
-              </div>
             </div>
           </div>
 
-
           <div class="mt-3.5 px-1">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono text-accentLime uppercase font-semibold">CPG / Nootropics</span>
-              
-            </div>
+            <span class="text-[11px] font-mono text-accentLime uppercase font-semibold">CPG / Nootropics</span>
             <h3 class="font-bold text-base text-white mt-1">Food & Beverage / Local Brand</h3>
             <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
               <strong class="text-zinc-200">Hook:</strong> 1.5s pattern-interrupt pour + podcast-style split-screen debate format.
             </p>
           </div>
         </div>
-
-        <div class="mt-3 pt-2.5 border-t border-zinc-800/80 px-1 flex items-center justify-between text-[11px] font-mono text-zinc-400">
-          
-        </div>
       </article>
 
-      <!-- SAMPLE 4: CONSUMER AI / MOBILE APP -->
+      <!-- SAMPLE 4 -->
       <article data-category="saas" class="ad-card group bg-surface border border-zinc-800/90 rounded-2xl p-3 flex flex-col justify-between hover:border-zinc-700 transition-all">
         <div>
-                    <div class="video-player-box paused relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer select-none" onclick="toggleAdPreview(this)">
-            <!-- Real Video Player -->
+          <div class="video-player-box paused relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer select-none" onclick="toggleAdPreview(this)">
             <iframe
-  src="https://player.vimeo.com/video/1258155792?loop=1&autopause=1&dnt=1&title=0&byline=0&portrait=0"
-  class="vimeo-frame absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
-  allow="autoplay; fullscreen; picture-in-picture"
-  title="Men Skincare Routine"
-></iframe>
+              src="https://player.vimeo.com/video/1258155792?loop=1&autopause=1&dnt=1&title=0&byline=0&portrait=0"
+              class="vimeo-frame absolute inset-0 w-full h-full z-0 pointer-events-none"
+              frameborder="0"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="autoplay; fullscreen; picture-in-picture"
+              title="E-Commerce Tech Gadget Ad"
+            ></iframe>
 
-
-            <!-- Center Play / Pause Button (zero transparency while playing) -->
             <div class="play-badge absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
               <button
                 type="button"
@@ -479,18 +403,9 @@
               </button>
             </div>
 
-            <!-- Overlays (hidden during playback, visible on hover) -->
             <div class="card-chrome transition-opacity duration-200">
-              <!-- Subtle gradient overlay so badges remain readable -->
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45 transition-opacity duration-300 group-[:not(.paused)]:opacity-30"></div>
-
-              
-
-              <div class="pointer-events-none absolute bottom-3 left-3 right-3 space-y-2">
-                <div class="inline-block bg-black/80 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
-                  
-                </div>
-                <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-zinc-200 bg-black/60 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
+              <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-zinc-200 bg-black/60 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
                 <span class="status-label">TAP TO PLAY AD</span>
                 <div class="flex items-end gap-0.5 h-3.5">
                   <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
@@ -499,31 +414,23 @@
                   <span class="eq-bar w-0.5 bg-accentLime rounded-full"></span>
                 </div>
               </div>
-              </div>
             </div>
           </div>
 
           <div class="mt-3.5 px-1">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono text-accentLime uppercase font-semibold">Consumer AI App</span>
-              
-            </div>
+            <span class="text-[11px] font-mono text-accentLime uppercase font-semibold">Consumer AI App</span>
             <h3 class="font-bold text-base text-white mt-1">E-Commerce (Tech / Gadget)</h3>
             <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
               <strong class="text-zinc-200">Hook:</strong> Street-interview AI persona + live mobile screen capture with SFX risers.
             </p>
           </div>
         </div>
-
-        <div class="mt-3 pt-2.5 border-t border-zinc-800/80 px-1 flex items-center justify-between text-[11px] font-mono text-zinc-400">
-          
-        </div>
       </article>
 
     </div>
   </section>
 
-  <!-- ==================== 3. THE EDGE: WHY AI UGC + NATIVE EDITING ==================== -->
+  <!-- ==================== 3. THE EDGE ==================== -->
   <section id="edge" class="py-16 sm:py-20 bg-surface border-y border-zinc-800/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="max-w-2xl">
@@ -537,33 +444,24 @@
       </div>
 
       <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Pillar 1 -->
         <div class="p-6 rounded-2xl bg-obsidian border border-zinc-800/90">
-          <div class="w-10 h-10 rounded-xl bg-accentLime/10 border border-accentLime/30 text-accentLime flex items-center justify-center font-mono font-bold text-sm mb-5">
-            01
-          </div>
+          <div class="w-10 h-10 rounded-xl bg-accentLime/10 border border-accentLime/30 text-accentLime flex items-center justify-center font-mono font-bold text-sm mb-5">01</div>
           <h3 class="text-lg font-bold text-white">Photorealistic AI Casting</h3>
           <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
             Matched to your exact buyer persona—age, tone, setting, and energy—with custom vocal inflection so delivery sounds like a real customer recommendation, not a robot.
           </p>
         </div>
 
-        <!-- Pillar 2 -->
         <div class="p-6 rounded-2xl bg-obsidian border border-zinc-800/90">
-          <div class="w-10 h-10 rounded-xl bg-accentLime/10 border border-accentLime/30 text-accentLime flex items-center justify-center font-mono font-bold text-sm mb-5">
-            02
-          </div>
+          <div class="w-10 h-10 rounded-xl bg-accentLime/10 border border-accentLime/30 text-accentLime flex items-center justify-center font-mono font-bold text-sm mb-5">02</div>
           <h3 class="text-lg font-bold text-white">Generative Product B-Roll</h3>
           <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
             Custom visual metaphors, lifestyle reactions, and product-in-use shots generated on demand—giving your ads high-budget visual variety without studio shoots.
           </p>
         </div>
 
-        <!-- Pillar 3 -->
         <div class="p-6 rounded-2xl bg-obsidian border border-zinc-800/90">
-          <div class="w-10 h-10 rounded-xl bg-accentLime/10 border border-accentLime/30 text-accentLime flex items-center justify-center font-mono font-bold text-sm mb-5">
-            03
-          </div>
+          <div class="w-10 h-10 rounded-xl bg-accentLime/10 border border-accentLime/30 text-accentLime flex items-center justify-center font-mono font-bold text-sm mb-5">03</div>
           <h3 class="text-lg font-bold text-white">Human Retention Pacing</h3>
           <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
             Every frame is hand-cut with 1.5–2.2s visual resets, native TikTok/Reels typography, sound design risers, and 3 distinct opening hooks ready for immediate ad-account testing.
@@ -573,7 +471,7 @@
     </div>
   </section>
 
-  <!-- ==================== 4. 48-HOUR PROCESS & DELIVERABLES ==================== -->
+  <!-- ==================== 4. 48-HOUR PROCESS ==================== -->
   <section id="process" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
     <div class="text-center max-w-2xl mx-auto mb-12">
       <span class="font-mono text-xs uppercase tracking-widest text-accentLime font-semibold">Zero Bottlenecks</span>
@@ -607,97 +505,8 @@
     </div>
   </section>
 
-  <!-- ==================== 5. LEAD CAPTURE / GET 3 CUSTOM AD HOOKS ==================== -->
-  <section id="contact" class="pb-20 sm:pb-28 px-4 sm:px-6">
-    <div class="max-w-4xl mx-auto rounded-3xl bg-gradient-to-b from-surfaceHighlight to-surface border border-zinc-800 p-6 sm:p-12 shadow-2xl">
-      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10 items-start">
-        
-        <!-- Left Pitch Column -->
-        <div class="lg:col-span-2 space-y-4">
-          <span class="inline-block px-3 py-1 rounded-full bg-accentLime/15 text-accentLime font-mono text-xs font-semibold">
-            FREE CREATIVE AUDIT
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
-            Get 3 Custom Ad Hooks for Your Brand
-          </h2>
-          <p class="text-sm text-zinc-300 leading-relaxed">
-            Drop your website or app link. Within 24 hours, I’ll send you <strong class="text-white">3 tailored short-form ad hook scripts</strong> and visual angles built specifically for your product—zero obligation.
-          </p>
-
-          <!-- Direct Email Copy Fallback -->
-          <div class="pt-4 border-t border-zinc-800 space-y-3">
-            <div class="text-xs font-mono text-zinc-400 uppercase">Prefer direct email?</div>
-            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-obsidian border border-zinc-800">
-              <span id="creator-email" class="text-xs sm:text-sm font-mono text-zinc-200 truncate">jessagaoinit@gmail.com</span>
-              <button type="button" onclick="copyCreatorEmail()" class="shrink-0 px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white transition-colors">
-                <span id="copy-btn-text">Copy</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Form Column -->
-        <form id="hook-request-form" onsubmit="handleHookSubmit(event)" class="lg:col-span-3 space-y-4 bg-obsidian/90 p-5 sm:p-6 rounded-2xl border border-zinc-800/90">
-          <div>
-            <label for="brand-url" class="block text-xs font-semibold text-zinc-300 mb-1.5">Brand / Product Website URL *</label>
-            <input 
-              type="text" 
-              id="brand-url" 
-              required 
-              placeholder="e.g., yourbrand.com" 
-              class="w-full px-3.5 py-3 rounded-xl bg-surface border border-zinc-700/80 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-accentLime transition-colors"
-            />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="work-email" class="block text-xs font-semibold text-zinc-300 mb-1.5">Work Email *</label>
-              <input 
-                type="email" 
-                id="work-email" 
-                required 
-                placeholder="founder@yourbrand.com" 
-                class="w-full px-3.5 py-3 rounded-xl bg-surface border border-zinc-700/80 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-accentLime transition-colors"
-              />
-            </div>
-
-            <div>
-              <label for="vertical" class="block text-xs font-semibold text-zinc-300 mb-1.5">Primary Channel</label>
-              <select 
-                id="vertical" 
-                class="w-full px-3.5 py-3 rounded-xl bg-surface border border-zinc-700/80 text-sm text-white focus:outline-none focus:border-accentLime transition-colors"
-              >
-                <option value="Meta Ads (FB/IG Reels)">Meta Ads (FB / IG Reels)</option>
-                <option value="TikTok Paid / TikTok Shop">TikTok Paid / TikTok Shop</option>
-                <option value="YouTube Shorts">YouTube Shorts</option>
-                <option value="All Short-Form Platforms">All Short-Form Platforms</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label for="goal" class="block text-xs font-semibold text-zinc-300 mb-1.5">Current Creative Bottleneck (Optional)</label>
-            <input 
-              type="text" 
-              id="goal" 
-              placeholder="e.g., Need 5 fresh winning hooks this week to beat creative fatigue" 
-              class="w-full px-3.5 py-3 rounded-xl bg-surface border border-zinc-700/80 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-accentLime transition-colors"
-            />
-          </div>
-
-          <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-accentLime hover:bg-[#c5f222] text-zinc-950 font-bold text-sm sm:text-base transition-all shadow-lg shadow-accentLime/10 cursor-pointer">
-            Send Me 3 Custom Ad Hooks →
-          </button>
-
-          <!-- Instant Inline Confirmation Message -->
-          <div id="form-feedback" class="hidden p-3.5 rounded-xl bg-emerald-950/80 border border-emerald-700/60 text-xs text-emerald-200 leading-relaxed">
-            <strong>Hooks Request Ready!</strong> Your brief has been prepared. Opening your email client—or if you're on webmail, your brief is copied and ready to send to <span class="underline">jessagaoinit@gmail.com</span>.
-          </div>
-        </form>
-
-      </div>
-    </div>
-  </section>
+  <!-- ==================== 5. LEAD CAPTURE ==================== -->
+  
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="border-t border-zinc-800/80 py-8 px-4 sm:px-6 text-center sm:text-left">
@@ -706,15 +515,14 @@
       <div class="flex items-center gap-5">
         <a href="#samples" class="hover:text-zinc-300 transition-colors">Samples</a>
         <a href="#edge" class="hover:text-zinc-300 transition-colors">Methodology</a>
-        <a href="#contact" class="hover:text-zinc-300 transition-colors">Get 3 Hooks</a>
+        
       </div>
     </div>
   </footer>
 
-  <!-- ==================== INTERACTIVE SCRIPT (VANILLA JS, ZERO DEPENDENCIES) ==================== -->
-    <script src="https://player.vimeo.com/api/player.js"></script>
+  <!-- ==================== INTERACTIVE SCRIPT ==================== -->
+  <script src="https://player.vimeo.com/api/player.js"></script>
   <script>
-    // Track caption cycling intervals & Vimeo Player instances
     const activeIntervals = new WeakMap();
     const vimeoPlayers = new WeakMap();
 
@@ -722,7 +530,16 @@
       const iframe = cardEl.querySelector('iframe.vimeo-frame');
       if (!iframe || typeof Vimeo === 'undefined') return null;
       if (!vimeoPlayers.has(cardEl)) {
-        vimeoPlayers.set(cardEl, new Vimeo.Player(iframe));
+        const player = new Vimeo.Player(iframe);
+        player.on('play', () => {
+          cardEl.classList.remove('paused');
+          setCardButtonState(cardEl, true);
+        });
+        player.on('pause', () => {
+          cardEl.classList.add('paused');
+          setCardButtonState(cardEl, false);
+        });
+        vimeoPlayers.set(cardEl, player);
       }
       return vimeoPlayers.get(cardEl);
     }
@@ -731,9 +548,11 @@
       const playIcon = cardEl.querySelector('.icon-play');
       const pauseIcon = cardEl.querySelector('.icon-pause');
       const toggleBtn = cardEl.querySelector('.toggle-btn');
+      const playBadge = cardEl.querySelector('.play-badge');
 
       if (playIcon) playIcon.classList.toggle('hidden', isPlaying);
       if (pauseIcon) pauseIcon.classList.toggle('hidden', !isPlaying);
+      if (playBadge) playBadge.classList.toggle('opacity-0', isPlaying);
 
       if (toggleBtn) {
         toggleBtn.classList.toggle('opacity-0', isPlaying);
@@ -741,19 +560,10 @@
       }
     }
 
-    
-
-    /**
-     * Toggles play/pause state on a 9:16 vertical ad sample card.
-     * Hides the center play/resume badge while playing and never shows a pause icon.
-     */
     function toggleAdPreview(cardEl) {
-      const isPaused = cardEl.classList.contains('paused' ); 
-      const playBadge = cardEl.querySelector('.play-badge');
-      const statusLabel = cardEl.querySelector('.status-label');
+      const isPaused = cardEl.classList.contains('paused');
       const captionEl = cardEl.querySelector('.caption-text');
 
-      // Pause any other currently playing sample cards first
       document.querySelectorAll('.video-player-box:not(.paused)').forEach((otherCard) => {
         if (otherCard !== cardEl) {
           stopCardPlayback(otherCard);
@@ -761,18 +571,19 @@
       });
 
       if (isPaused) {
-        // Start playback
-        cardEl.classList.remove('paused'); setCardButtonState(cardEl, true);
-        if (playBadge) playBadge.classList.add('opacity-0');
-        
+        cardEl.classList.remove('paused');
+        setCardButtonState(cardEl, true);
 
         const player = getVimeoPlayer(cardEl);
         if (player) {
           player.setMuted(false).catch(() => {});
-          player.play().catch(() => {});
+          player.play().catch(() => {
+            // Fallback to muted play if browser blocks unmuted playback
+            player.setMuted(true).catch(() => {});
+            player.play().catch(() => {});
+          });
         }
 
-        // Cycle dynamic native captions to demonstrate pacing
         if (captionEl && captionEl.dataset.lines) {
           try {
             const lines = JSON.parse(captionEl.dataset.lines);
@@ -782,9 +593,7 @@
               captionEl.textContent = lines[idx];
             }, 2200);
             activeIntervals.set(cardEl, intervalId);
-          } catch (e) {
-            // Fallback silently if JSON attribute is edited
-          }
+          } catch (e) {}
         }
       } else {
         stopCardPlayback(cardEl);
@@ -793,11 +602,9 @@
 
     function stopCardPlayback(cardEl) {
       cardEl.classList.add('paused');
-      const playBadge = cardEl.querySelector('.play-badge');
+      setCardButtonState(cardEl, false);
       const statusLabel = cardEl.querySelector('.status-label');
-
-      if (playBadge) playBadge.classList.remove('opacity-0');
-      if (statusLabel) statusLabel.textContent = 'TAP TO PREVIEW PACING';
+      if (statusLabel) statusLabel.textContent = 'TAP TO PLAY AD';
 
       const player = getVimeoPlayer(cardEl);
       if (player) {
@@ -810,12 +617,10 @@
       }
     }
 
-    // Niche Filter Buttons (All / E-Commerce / SaaS)
     document.querySelectorAll('.filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const filter = btn.dataset.filter;
 
-        // Update active button styles
         document.querySelectorAll('.filter-btn').forEach((b) => {
           b.classList.remove('bg-white', 'text-zinc-950');
           b.classList.add('bg-zinc-900', 'text-zinc-300', 'border', 'border-zinc-800');
@@ -823,7 +628,6 @@
         btn.classList.remove('bg-zinc-900', 'text-zinc-300', 'border', 'border-zinc-800');
         btn.classList.add('bg-white', 'text-zinc-950');
 
-        // Filter cards
         document.querySelectorAll('.ad-card').forEach((card) => {
           if (filter === 'all' || card.dataset.category === filter) {
             card.classList.remove('hidden');
@@ -836,7 +640,6 @@
       });
     });
 
-    // Copy email helper using iframe-safe execCommand fallback
     function copyCreatorEmail() {
       const emailText = document.getElementById('creator-email').textContent.trim();
       const btnText = document.getElementById('copy-btn-text');
@@ -854,7 +657,6 @@
       document.body.removeChild(tempInput);
     }
 
-    // Lead form handler: triggers pre-filled mailto & displays inline confirmation
     function handleHookSubmit(event) {
       event.preventDefault();
       const brandUrl = document.getElementById('brand-url').value.trim();
@@ -877,9 +679,5 @@
       window.location.href = `mailto:jessagaoinit@gmail.com?subject=${subject}&body=${body}`;
     }
   </script>
-
-
-
-</body> 
+</body>
 </html>
-```[cite: 2]
